@@ -1,0 +1,43 @@
+{
+  "author": "Pavel Zhukov (https://github.com/pavel-zhukov)",
+  "bugs": {
+    "url": "https://github.com/pavel-zhukov/telegram-bot-raw/issues"
+  },
+  "description": "A lightweight, low-level client for interacting with the Telegram Bot API",
+  "engines": {
+    "node": ">=18"
+  },
+  "exports": {
+    ".": {
+      "import": "./index.js",
+      "types": "./index.d.ts"
+    }
+  },
+  "files": [
+    "index.d.ts",
+    "index.js"
+  ],
+  "homepage": "https://github.com/pavel-zhukov/telegram-bot-raw#readme",
+  "keywords": [
+    "fetch",
+    "lightweight",
+    "low-level",
+    "raw",
+    "telegram",
+    "telegram api",
+    "telegram bot",
+    "telegram client",
+    "telegram framework",
+    "zero dependencies"
+  ],
+  "license": "MIT",
+  "main": "index.js",
+  "name": "telegram-bot-raw",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/pavel-zhukov/telegram-bot-raw.git"
+  },
+  "type": "module",
+  "types": "index.d.ts",
+  "version": "1.0.1"
+}
