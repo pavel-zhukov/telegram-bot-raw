@@ -44,7 +44,8 @@ behavior.
 
 ## Supported Bot API
 
-This package supports Telegram Bot API version 9.5 (released March 1, 2026).
+This package supports Telegram Bot API version 9.5  
+(released on March 1, 2026).
 
 See the [Telegram Bot API documentation](https://core.telegram.org/bots/api).
 
@@ -63,7 +64,8 @@ import { Api } from 'telegram-bot-raw';
 const botToken = '123456:ABC-DEF1234ghIkl-zyx57W2v1u123ew11';
 const api = new Api(botToken);
 
-// Get the bot's name (returns a BotName object)
+// Get the bot's name
+// (returns a BotName object defined by the Bot API spec)
 const botName = await api.getMyName();
 
 // Send a message to the user #123456789
@@ -160,8 +162,9 @@ If a request fails, an `ApiError` is thrown:
 import { ApiError } from 'telegram-bot-raw';
 
 const params = {
-  user_id: 123456789,
-  chat_id: 987654321
+  message_id: 123456789,
+  chat_id: 987654321,
+  from_chat_id: -987654321,
 };
 
 try {
@@ -177,6 +180,12 @@ catch (error) {
 
 `error.code` and `error.message` contain the `error_code` and `description`
 response values, respectively.
+
+An `ApiError` instance may also include a `parameters` property corresponding to
+the `parameters` field in the server response, if present.
+
+The raw error response from the server is available via the `cause` property of
+the `ApiError` instance.
 
 ## `Api` Class Reference
 
@@ -195,6 +204,10 @@ keepAlive: boolean
 
 Enables or disables HTTP keep-alive for requests to `api.telegram.org`.
 
+> ***Note:*** *when using a custom request function via the `transport`
+> property, the `keepalive` value is passed via `RequestInit` and handled by
+> that function.*
+
 The default value is `false`.
 
 ---
@@ -208,27 +221,31 @@ Sets request timeout:
 - `0` &ndash; no timeout,
 - other values are treated as `0`.
 
-If the timeout is exceeded, an `AbortError` is thrown:
+If the timeout is exceeded, a `TimeoutError` is thrown:
 
 ```js
 api.timeout = 5000;
 
 const params = {
-  message_id: 123456789,
-  chat_id: 987654321,
-  from_chat_id: -987654321,
+  user_id: 123456789,
+  chat_id: 987654321
 };
 
 try {
   await api.banChatMember(params);
 }
 catch (error) {
-  if (error.name === 'AbortError')
+  if (error.name === 'TimeoutError')
     console.error('Server is not responding.');
   else
     throw error;
 }
 ```
+
+> ***Note:*** *this behavior only applies when using the default request
+> implementation. When a custom request function is provided via the `transport`
+> property, timeout handling is delegated to that function, and an `AbortSignal`
+> is passed via `RequestInit.signal`.*
 
 The default value is `0`.
 
