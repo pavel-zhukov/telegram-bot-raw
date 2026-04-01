@@ -35,14 +35,26 @@ function createRequestInit(params) {
 }
 
 export class ApiError extends Error {
+
   #code;
-  constructor(message, code) {
-    super(message);
+  #parameters;
+
+  constructor(message, code, options) {
+    super(message, options);
+    this.name = 'ApiError';
     this.#code = code;
+    if (options?.parameters !== undefined)
+      this.#parameters = Object.freeze({ ...options.parameters });
   }
+
   get code() {
     return this.#code;
   }
+
+  get parameters() {
+    return this.#parameters;
+  }
+
 }
 
 export class Api {
@@ -74,7 +86,10 @@ export class Api {
     const json = await response.json();
     if (json.ok)
       return json.result;
-    throw new ApiError(json.description, json.error_code);
+    throw new ApiError(json.description, json.error_code, {
+      cause: Object.freeze(json),
+      parameters: json.parameters
+    });
   }
 
   constructor(botToken) {

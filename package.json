@@ -19,7 +19,6 @@
   ],
   "homepage": "https://github.com/pavel-zhukov/telegram-bot-raw#readme",
   "keywords": [
-    "fetch",
     "lightweight",
     "low-level",
     "raw",
@@ -39,5 +38,5 @@
   },
   "type": "module",
   "types": "index.d.ts",
-  "version": "1.0.1"
+  "version": "1.0.2"
 }

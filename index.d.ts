@@ -452,9 +452,19 @@ export interface VerifyUserParams { custom_description?: string, user_id: number
 
 export type ApiTransport = (url: string, init: RequestInit) => Promise<Response>;
 
+export interface ApiErrorParameters {
+  migrate_to_chat_id?: number;
+  retry_after?: number;
+}
+
+export interface ApiErrorOptions extends ErrorOptions {
+  parameters?: ApiErrorParameters;
+}
+
 export class ApiError extends Error {
   readonly code: number;
-  constructor(message: string, code: number);
+  readonly parameters?: Readonly<ApiErrorParameters>;
+  constructor(message: string, code: number, options?: ApiErrorOptions);
 }
 
 export class Api {
