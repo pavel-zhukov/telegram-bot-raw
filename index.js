@@ -64,7 +64,7 @@ export class Api {
   }
 
   static get version() {
-    return '9.5';
+    return '9.6';
   }
 
   #keepAlive = false;
@@ -159,6 +159,7 @@ export class Api {
   getFile(params) { return this.#call('getFile', params); }
   getForumTopicIconStickers() { return this.#call('getForumTopicIconStickers'); }
   getGameHighScores(params) { return this.#call('getGameHighScores', params); }
+  getManagedBotToken(params) { return this.#call('getManagedBotToken', params); }
   getMe() { return this.#call('getMe'); }
   getMyCommands(params) { return this.#call('getMyCommands', params); }
   getMyDefaultAdministratorRights(params) { return this.#call('getMyDefaultAdministratorRights', params); }
@@ -189,11 +190,13 @@ export class Api {
   removeUserVerification(params) { return this.#call('removeUserVerification', params); }
   reopenForumTopic(params) { return this.#call('reopenForumTopic', params); }
   reopenGeneralForumTopic(params) { return this.#call('reopenGeneralForumTopic', params); }
+  replaceManagedBotToken(params) { return this.#call('replaceManagedBotToken', params); }
   replaceStickerInSet(params) { return this.#call('replaceStickerInSet', params); }
   repostStory(params) { return this.#call('repostStory', params); }
   restrictChatMember(params) { return this.#call('restrictChatMember', params); }
   revokeChatInviteLink(params) { return this.#call('revokeChatInviteLink', params); }
   savePreparedInlineMessage(params) { return this.#call('savePreparedInlineMessage', params); }
+  savePreparedKeyboardButton(params) { return this.#call('savePreparedKeyboardButton', params); }
   sendAnimation(params) { return this.#call('sendAnimation', params); }
   sendAudio(params) { return this.#call('sendAudio', params); }
   sendChatAction(params) { return this.#call('sendChatAction', params); }
