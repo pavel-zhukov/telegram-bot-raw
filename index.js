@@ -64,7 +64,7 @@ export class Api {
   }
 
   static get version() {
-    return '9.6';
+    return '10.0';
   }
 
   #keepAlive = false;
@@ -98,6 +98,7 @@ export class Api {
 
   addStickerToSet(params) { return this.#call('addStickerToSet', params); }
   answerCallbackQuery(params) { return this.#call('answerCallbackQuery', params); }
+  answerGuestQuery(params) { return this.#call('answerGuestQuery', params); }
   answerInlineQuery(params) { return this.#call('answerInlineQuery', params); }
   answerPreCheckoutQuery(params) { return this.#call('answerPreCheckoutQuery', params); }
   answerShippingQuery(params) { return this.#call('answerShippingQuery', params); }
@@ -119,11 +120,13 @@ export class Api {
   createNewStickerSet(params) { return this.#call('createNewStickerSet', params); }
   declineChatJoinRequest(params) { return this.#call('declineChatJoinRequest', params); }
   declineSuggestedPost(params) { return this.#call('declineSuggestedPost', params); }
+  deleteAllMessageReactions(params) { return this.#call('deleteAllMessageReactions', params); }
   deleteBusinessMessages(params) { return this.#call('deleteBusinessMessages', params); }
   deleteChatPhoto(params) { return this.#call('deleteChatPhoto', params); }
   deleteChatStickerSet(params) { return this.#call('deleteChatStickerSet', params); }
   deleteForumTopic(params) { return this.#call('deleteForumTopic', params); }
   deleteMessage(params) { return this.#call('deleteMessage', params); }
+  deleteMessageReaction(params) { return this.#call('deleteMessageReaction', params); }
   deleteMessages(params) { return this.#call('deleteMessages', params); }
   deleteMyCommands(params) { return this.#call('deleteMyCommands', params); }
   deleteStickerFromSet(params) { return this.#call('deleteStickerFromSet', params); }
@@ -159,6 +162,7 @@ export class Api {
   getFile(params) { return this.#call('getFile', params); }
   getForumTopicIconStickers() { return this.#call('getForumTopicIconStickers'); }
   getGameHighScores(params) { return this.#call('getGameHighScores', params); }
+  getManagedBotAccessSettings(params) { return this.#call('getManagedBotAccessSettings', params); }
   getManagedBotToken(params) { return this.#call('getManagedBotToken', params); }
   getMe() { return this.#call('getMe'); }
   getMyCommands(params) { return this.#call('getMyCommands', params); }
@@ -172,6 +176,7 @@ export class Api {
   getUpdates(params) { return this.#call('getUpdates', params); }
   getUserChatBoosts(params) { return this.#call('getUserChatBoosts', params); }
   getUserGifts(params) { return this.#call('getUserGifts', params); }
+  getUserPersonalChatMessages(params) { return this.#call('getUserPersonalChatMessages', params); }
   getUserProfileAudios(params) { return this.#call('getUserProfileAudios', params); }
   getUserProfilePhotos(params) { return this.#call('getUserProfilePhotos', params); }
   getWebhookInfo() { return this.#call('getWebhookInfo'); }
@@ -207,6 +212,7 @@ export class Api {
   sendGame(params) { return this.#call('sendGame', params); }
   sendGift(params) { return this.#call('sendGift', params); }
   sendInvoice(params) { return this.#call('sendInvoice', params); }
+  sendLivePhoto(params) { return this.#call('sendLivePhoto', params); }
   sendLocation(params) { return this.#call('sendLocation', params); }
   sendMediaGroup(params) { return this.#call('sendMediaGroup', params); }
   sendMessage(params) { return this.#call('sendMessage', params); }
@@ -234,6 +240,7 @@ export class Api {
   setChatTitle(params) { return this.#call('setChatTitle', params); }
   setCustomEmojiStickerSetThumbnail(params) { return this.#call('setCustomEmojiStickerSetThumbnail', params); }
   setGameScore(params) { return this.#call('setGameScore', params); }
+  setManagedBotAccessSettings(params) { return this.#call('setManagedBotAccessSettings', params); }
   setMessageReaction(params) { return this.#call('setMessageReaction', params); }
   setMyCommands(params) { return this.#call('setMyCommands', params); }
   setMyDefaultAdministratorRights(params) { return this.#call('setMyDefaultAdministratorRights', params); }

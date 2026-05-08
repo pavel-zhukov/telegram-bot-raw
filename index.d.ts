@@ -11,16 +11,18 @@ export type BotCommandScope = BotCommandScopeAllChatAdministrators | BotCommandS
 export type ChatBoostSource = ChatBoostSourceGiftCode | ChatBoostSourceGiveaway | ChatBoostSourcePremium;
 export type ChatMember = ChatMemberAdministrator | ChatMemberBanned | ChatMemberLeft | ChatMemberMember | ChatMemberOwner | ChatMemberRestricted;
 export type InlineQueryResult = InlineQueryResultArticle | InlineQueryResultAudio | InlineQueryResultCachedAudio | InlineQueryResultCachedDocument | InlineQueryResultCachedGif | InlineQueryResultCachedMpeg4Gif | InlineQueryResultCachedPhoto | InlineQueryResultCachedSticker | InlineQueryResultCachedVideo | InlineQueryResultCachedVoice | InlineQueryResultContact | InlineQueryResultDocument | InlineQueryResultGame | InlineQueryResultGif | InlineQueryResultLocation | InlineQueryResultMpeg4Gif | InlineQueryResultPhoto | InlineQueryResultVenue | InlineQueryResultVideo | InlineQueryResultVoice;
-export type InputMedia = InputMediaAnimation | InputMediaAudio | InputMediaDocument | InputMediaPhoto | InputMediaVideo;
+export type InputMedia = InputMediaAnimation | InputMediaAudio | InputMediaDocument | InputMediaLivePhoto | InputMediaPhoto | InputMediaVideo;
 export type InputMessageContent = InputContactMessageContent | InputInvoiceMessageContent | InputLocationMessageContent | InputTextMessageContent | InputVenueMessageContent;
-export type InputPaidMedia = InputPaidMediaPhoto | InputPaidMediaVideo;
+export type InputPaidMedia = InputPaidMediaLivePhoto | InputPaidMediaPhoto | InputPaidMediaVideo;
+export type InputPollMedia = InputMediaAnimation | InputMediaAudio | InputMediaDocument | InputMediaLivePhoto | InputMediaLocation | InputMediaPhoto | InputMediaVenue | InputMediaVideo;
+export type InputPollOptionMedia = InputMediaAnimation | InputMediaLivePhoto | InputMediaLocation | InputMediaPhoto | InputMediaSticker | InputMediaVenue | InputMediaVideo;
 export type InputProfilePhoto = InputProfilePhotoAnimated | InputProfilePhotoStatic;
 export type InputStoryContent = InputStoryContentPhoto | InputStoryContentVideo;
 export type MaybeInaccessibleMessage = InaccessibleMessage | Message;
 export type MenuButton = MenuButtonCommands | MenuButtonDefault | MenuButtonWebApp;
 export type MessageOrigin = MessageOriginChannel | MessageOriginChat | MessageOriginHiddenUser | MessageOriginUser;
 export type OwnedGift = OwnedGiftRegular | OwnedGiftUnique;
-export type PaidMedia = PaidMediaPhoto | PaidMediaPreview | PaidMediaVideo;
+export type PaidMedia = PaidMediaLivePhoto | PaidMediaPhoto | PaidMediaPreview | PaidMediaVideo;
 export type PassportElementError = PassportElementErrorDataField | PassportElementErrorFile | PassportElementErrorFiles | PassportElementErrorFrontSide | PassportElementErrorReverseSide | PassportElementErrorSelfie | PassportElementErrorTranslationFile | PassportElementErrorTranslationFiles | PassportElementErrorUnspecified;
 export type ReactionType = ReactionTypeCustomEmoji | ReactionTypeEmoji | ReactionTypePaid;
 export type RevenueWithdrawalState = RevenueWithdrawalStateFailed | RevenueWithdrawalStatePending | RevenueWithdrawalStateSucceeded;
@@ -39,6 +41,7 @@ export interface BackgroundTypeFill { dark_theme_dimming: number, fill: Backgrou
 export interface BackgroundTypePattern { document: Document, fill: BackgroundFill, intensity: number, is_inverted?: true, is_moving?: true, type: 'pattern' }
 export interface BackgroundTypeWallpaper { dark_theme_dimming: number, document: Document, is_blurred?: true, is_moving?: true, type: 'wallpaper' }
 export interface Birthdate { day: number, month: number, year?: number }
+export interface BotAccessSettings { added_users?: User[], is_access_restricted: boolean }
 export interface BotCommand { command: string, description: string }
 export interface BotCommandScopeAllChatAdministrators { type: 'all_chat_administrators' }
 export interface BotCommandScopeAllGroupChats { type: 'all_group_chats' }
@@ -78,11 +81,11 @@ export interface ChatMemberBanned { status: 'kicked', until_date: number, user: 
 export interface ChatMemberLeft { status: 'left', user: User }
 export interface ChatMemberMember { status: 'member', tag?: string, until_date?: number, user: User }
 export interface ChatMemberOwner { custom_title?: string, is_anonymous: boolean, status: 'creator', user: User }
-export interface ChatMemberRestricted { can_add_web_page_previews: boolean, can_change_info: boolean, can_edit_tag: boolean, can_invite_users: boolean, can_manage_topics: boolean, can_pin_messages: boolean, can_send_audios: boolean, can_send_documents: boolean, can_send_messages: boolean, can_send_other_messages: boolean, can_send_photos: boolean, can_send_polls: boolean, can_send_video_notes: boolean, can_send_videos: boolean, can_send_voice_notes: boolean, is_member: boolean, status: 'restricted', tag?: string, until_date: number, user: User }
+export interface ChatMemberRestricted { can_add_web_page_previews: boolean, can_change_info: boolean, can_edit_tag: boolean, can_invite_users: boolean, can_manage_topics: boolean, can_pin_messages: boolean, can_react_to_messages: boolean, can_send_audios: boolean, can_send_documents: boolean, can_send_messages: boolean, can_send_other_messages: boolean, can_send_photos: boolean, can_send_polls: boolean, can_send_video_notes: boolean, can_send_videos: boolean, can_send_voice_notes: boolean, is_member: boolean, status: 'restricted', tag?: string, until_date: number, user: User }
 export interface ChatMemberUpdated { chat: Chat, date: number, from: User, invite_link?: ChatInviteLink, new_chat_member: ChatMember, old_chat_member: ChatMember, via_chat_folder_invite_link?: boolean, via_join_request?: boolean }
 export interface ChatOwnerChanged { new_owner: User }
 export interface ChatOwnerLeft { new_owner?: User }
-export interface ChatPermissions { can_add_web_page_previews?: boolean, can_change_info?: boolean, can_edit_tag?: boolean, can_invite_users?: boolean, can_manage_topics?: boolean, can_pin_messages?: boolean, can_send_audios?: boolean, can_send_documents?: boolean, can_send_messages?: boolean, can_send_other_messages?: boolean, can_send_photos?: boolean, can_send_polls?: boolean, can_send_video_notes?: boolean, can_send_videos?: boolean, can_send_voice_notes?: boolean }
+export interface ChatPermissions { can_add_web_page_previews?: boolean, can_change_info?: boolean, can_edit_tag?: boolean, can_invite_users?: boolean, can_manage_topics?: boolean, can_pin_messages?: boolean, can_send_audios?: boolean, can_react_to_messages?: boolean, can_send_documents?: boolean, can_send_messages?: boolean, can_send_other_messages?: boolean, can_send_photos?: boolean, can_send_polls?: boolean, can_send_video_notes?: boolean, can_send_videos?: boolean, can_send_voice_notes?: boolean }
 export interface ChatPhoto { big_file_id: string, big_file_unique_id: string, small_file_id: string, small_file_unique_id: string }
 export interface ChatShared { chat_id: number, photo?: PhotoSize[], request_id: number, title?: string, username?: string }
 export interface Checklist { others_can_add_tasks?: true, others_can_mark_tasks_as_done?: true, tasks: ChecklistTask[], title: string, title_entities?: MessageEntity[] }
@@ -98,7 +101,7 @@ export interface DirectMessagesTopic { topic_id: number, user: User }
 export interface Document { file_id: string, file_name?: string, file_size?: number, file_unique_id: string, mime_type?: string, thumbnail?: PhotoSize }
 export interface EncryptedCredentials { data: string, hash: string, secret: string }
 export interface EncryptedPassportElement { data?: string, email?: string, files?: PassportFile[], front_side?: PassportFile, hash: string, phone_number?: string, reverse_side?: PassportFile, selfie?: PassportFile, translation?: PassportFile[], type: 'address' | 'bank_statement' | 'driver_license' | 'email' | 'identity_card' | 'internal_passport' | 'passport_registration' | 'passport' | 'personal_details' | 'phone_number' | 'rental_agreement' | 'temporary_registration' | 'utility_bill' }
-export interface ExternalReplyInfo { animation?: Animation, audio?: Audio, chat?: Chat, checklist?: Checklist, contact?: Contact, dice?: Dice, document?: Document, game?: Game, giveaway?: Giveaway, giveaway_winners?: GiveawayWinners, has_media_spoiler?: true, invoice?: Invoice, link_preview_options?: LinkPreviewOptions, location?: Location, message_id?: number, origin: MessageOrigin, paid_media?: PaidMediaInfo, photo?: PhotoSize[], poll?: Poll, sticker?: Sticker, story?: Story, venue?: Venue, video?: Video, video_note?: VideoNote, voice?: Voice }
+export interface ExternalReplyInfo { animation?: Animation, audio?: Audio, chat?: Chat, checklist?: Checklist, contact?: Contact, dice?: Dice, document?: Document, game?: Game, giveaway?: Giveaway, giveaway_winners?: GiveawayWinners, has_media_spoiler?: true, invoice?: Invoice, link_preview_options?: LinkPreviewOptions, live_photo?: LivePhoto, location?: Location, message_id?: number, origin: MessageOrigin, paid_media?: PaidMediaInfo, photo?: PhotoSize[], poll?: Poll, sticker?: Sticker, story?: Story, venue?: Venue, video?: Video, video_note?: VideoNote, voice?: Voice }
 export interface File { file_id: string, file_path?: string, file_size?: number, file_unique_id: string }
 export interface ForceReply { force_reply: true, input_field_placeholder?: string, selective?: boolean }
 export interface ForumTopic { icon_color: number, icon_custom_emoji_id?: string, is_name_implicit?: true, message_thread_id: number, name: string }
@@ -151,11 +154,16 @@ export interface InputLocationMessageContent { heading?: number, horizontal_accu
 export interface InputMediaAnimation { caption?: string, caption_entities?: MessageEntity[], duration?: number, has_spoiler?: boolean, height?: number, media: string, parse_mode?: ParseMode, show_caption_above_media?: boolean, thumbnail?: string, type: 'animation', width?: number }
 export interface InputMediaAudio { caption?: string, caption_entities?: MessageEntity[], duration?: number, media: string, parse_mode?: ParseMode, performer?: string, thumbnail?: string, title?: string, type: 'audio' }
 export interface InputMediaDocument { caption?: string, caption_entities?: MessageEntity[], disable_content_type_detection?: boolean, media: string, parse_mode?: ParseMode, thumbnail?: string, type: 'document' }
+export interface InputMediaLivePhoto { caption?: string, caption_entities?: MessageEntity[], has_spoiler?: boolean; media: string, parse_mode?: ParseMode, photo: string, show_caption_above_media?: boolean, type: 'live_photo' }
+export interface InputMediaLocation { horizontal_accuracy?: number, latitude: number, longitude: number, type: 'location' }
 export interface InputMediaPhoto { caption?: string, caption_entities?: MessageEntity[], has_spoiler?: boolean, media: string, parse_mode?: ParseMode, show_caption_above_media?: boolean, type: 'photo' }
+export interface InputMediaSticker { emoji?: string, media: string, type: 'sticker' }
+export interface InputMediaVenue { address: string, foursquare_id?: string, foursquare_type?: string, google_place_id?: string, google_place_type?: string, latitude: number, longitude: number, title: string, type: 'venue' }
 export interface InputMediaVideo { caption?: string, caption_entities?: MessageEntity[], cover?: string, duration?: number, has_spoiler?: boolean, height?: number, media: string, parse_mode?: ParseMode, show_caption_above_media?: boolean, start_timestamp?: number, supports_streaming?: boolean, thumbnail?: string, type: 'video', width?: number }
+export interface InputPaidMediaLivePhoto { media: string, photo: string, type: 'live_photo' }
 export interface InputPaidMediaPhoto { media: string, type: 'photo' }
 export interface InputPaidMediaVideo { cover?: string, duration?: number, height?: number, media: string, start_timestamp?: number, supports_streaming?: boolean, thumbnail?: string, type: 'video', width?: number }
-export interface InputPollOption { text: string, text_entities?: MessageEntity[], text_parse_mode?: ParseMode }
+export interface InputPollOption { media?: InputPollOptionMedia, text: string, text_entities?: MessageEntity[], text_parse_mode?: ParseMode }
 export interface InputProfilePhotoAnimated { animation: string, main_frame_timestamp?: number, type: 'animated' }
 export interface InputProfilePhotoStatic { photo: string, type: 'static' }
 export interface InputSticker { emoji_list: string[], format: 'animated' | 'static' | 'video', keywords?: string[], mask_position?: MaskPosition, sticker: string }
@@ -171,6 +179,7 @@ export interface KeyboardButtonRequestManagedBot { request_id: number, suggested
 export interface KeyboardButtonRequestUsers { max_quantity?: number, request_id: number, request_name?: boolean, request_photo?: boolean, request_username?: boolean, user_is_bot?: boolean, user_is_premium?: boolean }
 export interface LabeledPrice { amount: number, label: string }
 export interface LinkPreviewOptions { is_disabled?: boolean, prefer_large_media?: boolean, prefer_small_media?: boolean, show_above_text?: boolean, url?: string }
+export interface LivePhoto { duration: number, file_id: string, file_size?: number, file_unique_id: string, height: number, mime_type?: string, photo?: PhotoSize[], width: number }
 export interface Location { heading?: number, horizontal_accuracy?: number, latitude: number, live_period?: number, longitude: number, proximity_alert_radius?: number }
 export interface LocationAddress { city?: string, country_code: string, state?: string, street?: string }
 export interface LoginUrl { bot_username?: string, forward_text?: string, request_write_access?: boolean, url: string }
@@ -180,7 +189,7 @@ export interface MaskPosition { point: 'chin' | 'eyes' | 'forehead' | 'mouth', s
 export interface MenuButtonCommands { type: 'commands' }
 export interface MenuButtonDefault { type: 'default' }
 export interface MenuButtonWebApp { text: string, type: 'web_app', web_app: WebAppInfo }
-export interface Message { animation?: Animation, audio?: Audio, author_signature?: string, boost_added?: ChatBoostAdded, business_connection_id?: string, caption?: string, caption_entities?: MessageEntity[], channel_chat_created?: true, chat: Chat, chat_background_set?: ChatBackground, chat_owner_changed?: ChatOwnerChanged, chat_owner_left?: ChatOwnerLeft, chat_shared?: ChatShared, checklist?: Checklist, checklist_tasks_added?: ChecklistTasksAdded, checklist_tasks_done?: ChecklistTasksDone, connected_website?: string, contact?: Contact, date: number, delete_chat_photo?: true, dice?: Dice, direct_message_price_changed?: DirectMessagePriceChanged, direct_messages_topic?: DirectMessagesTopic, document?: Document, edit_date?: number, effect_id?: string, entities?: MessageEntity[], external_reply?: ExternalReplyInfo, forum_topic_closed?: ForumTopicClosed, forum_topic_created?: ForumTopicCreated, forum_topic_edited?: ForumTopicEdited, forum_topic_reopened?: ForumTopicReopened, forward_origin?: MessageOrigin, from?: User, game?: Game, general_forum_topic_hidden?: GeneralForumTopicHidden, general_forum_topic_unhidden?: GeneralForumTopicUnhidden, gift?: GiftInfo, gift_upgrade_sent?: GiftInfo, giveaway?: Giveaway, giveaway_completed?: GiveawayCompleted, giveaway_created?: GiveawayCreated, giveaway_winners?: GiveawayWinners, group_chat_created?: true, has_media_spoiler?: true, has_protected_content?: true, invoice?: Invoice, is_automatic_forward?: true, is_from_offline?: true, is_paid_post?: true, is_topic_message?: true, left_chat_member?: User, link_preview_options?: LinkPreviewOptions, location?: Location, managed_bot_created?: ManagedBotCreated, media_group_id?: string, message_auto_delete_timer_changed?: MessageAutoDeleteTimerChanged, message_id: number, message_thread_id?: number, migrate_from_chat_id?: number, migrate_to_chat_id?: number, new_chat_members?: User[], new_chat_photo?: PhotoSize[], new_chat_title?: string, paid_media?: PaidMediaInfo, paid_message_price_changed?: PaidMessagePriceChanged, paid_star_count?: number, passport_data?: PassportData, photo?: PhotoSize[], pinned_message?: MaybeInaccessibleMessage, poll?: Poll, poll_option_added?: PollOptionAdded, poll_option_deleted?: PollOptionDeleted, proximity_alert_triggered?: ProximityAlertTriggered, quote?: TextQuote, refunded_payment?: RefundedPayment, reply_markup?: InlineKeyboardMarkup, reply_to_checklist_task_id?: number, reply_to_message?: Message, reply_to_poll_option_id?: string, reply_to_story?: Story, sender_boost_count?: number, sender_business_bot?: User, sender_chat?: Chat, sender_tag?: string, show_caption_above_media?: true, sticker?: Sticker, story?: Story, successful_payment?: SuccessfulPayment, suggested_post_approval_failed?: SuggestedPostApprovalFailed, suggested_post_approved?: SuggestedPostApproved, suggested_post_declined?: SuggestedPostDeclined, suggested_post_info?: SuggestedPostInfo, suggested_post_paid?: SuggestedPostPaid, suggested_post_refunded?: SuggestedPostRefunded, supergroup_chat_created?: true, text?: string, unique_gift?: UniqueGiftInfo, users_shared?: UsersShared, venue?: Venue, via_bot?: User, video?: Video, video_chat_ended?: VideoChatEnded, video_chat_participants_invited?: VideoChatParticipantsInvited, video_chat_scheduled?: VideoChatScheduled, video_chat_started?: VideoChatStarted, video_note?: VideoNote, voice?: Voice, web_app_data?: WebAppData, write_access_allowed?: WriteAccessAllowed }
+export interface Message { animation?: Animation, audio?: Audio, author_signature?: string, boost_added?: ChatBoostAdded, business_connection_id?: string, caption?: string, caption_entities?: MessageEntity[], channel_chat_created?: true, chat: Chat, chat_background_set?: ChatBackground, chat_owner_changed?: ChatOwnerChanged, chat_owner_left?: ChatOwnerLeft, chat_shared?: ChatShared, checklist?: Checklist, checklist_tasks_added?: ChecklistTasksAdded, checklist_tasks_done?: ChecklistTasksDone, connected_website?: string, contact?: Contact, date: number, delete_chat_photo?: true, dice?: Dice, direct_message_price_changed?: DirectMessagePriceChanged, direct_messages_topic?: DirectMessagesTopic, document?: Document, edit_date?: number, effect_id?: string, entities?: MessageEntity[], external_reply?: ExternalReplyInfo, forum_topic_closed?: ForumTopicClosed, forum_topic_created?: ForumTopicCreated, forum_topic_edited?: ForumTopicEdited, forum_topic_reopened?: ForumTopicReopened, forward_origin?: MessageOrigin, from?: User, game?: Game, general_forum_topic_hidden?: GeneralForumTopicHidden, general_forum_topic_unhidden?: GeneralForumTopicUnhidden, gift?: GiftInfo, gift_upgrade_sent?: GiftInfo, giveaway?: Giveaway, giveaway_completed?: GiveawayCompleted, giveaway_created?: GiveawayCreated, giveaway_winners?: GiveawayWinners, group_chat_created?: true, guest_bot_caller_chat?: Chat, guest_bot_caller_user?: User, guest_query_id?: string, has_media_spoiler?: true, has_protected_content?: true, invoice?: Invoice, is_automatic_forward?: true, is_from_offline?: true, is_paid_post?: true, is_topic_message?: true, left_chat_member?: User, link_preview_options?: LinkPreviewOptions, live_photo?: LivePhoto, location?: Location, managed_bot_created?: ManagedBotCreated, media_group_id?: string, message_auto_delete_timer_changed?: MessageAutoDeleteTimerChanged, message_id: number, message_thread_id?: number, migrate_from_chat_id?: number, migrate_to_chat_id?: number, new_chat_members?: User[], new_chat_photo?: PhotoSize[], new_chat_title?: string, paid_media?: PaidMediaInfo, paid_message_price_changed?: PaidMessagePriceChanged, paid_star_count?: number, passport_data?: PassportData, photo?: PhotoSize[], pinned_message?: MaybeInaccessibleMessage, poll?: Poll, poll_option_added?: PollOptionAdded, poll_option_deleted?: PollOptionDeleted, proximity_alert_triggered?: ProximityAlertTriggered, quote?: TextQuote, refunded_payment?: RefundedPayment, reply_markup?: InlineKeyboardMarkup, reply_to_checklist_task_id?: number, reply_to_message?: Message, reply_to_poll_option_id?: string, reply_to_story?: Story, sender_boost_count?: number, sender_business_bot?: User, sender_chat?: Chat, sender_tag?: string, show_caption_above_media?: true, sticker?: Sticker, story?: Story, successful_payment?: SuccessfulPayment, suggested_post_approval_failed?: SuggestedPostApprovalFailed, suggested_post_approved?: SuggestedPostApproved, suggested_post_declined?: SuggestedPostDeclined, suggested_post_info?: SuggestedPostInfo, suggested_post_paid?: SuggestedPostPaid, suggested_post_refunded?: SuggestedPostRefunded, supergroup_chat_created?: true, text?: string, unique_gift?: UniqueGiftInfo, users_shared?: UsersShared, venue?: Venue, via_bot?: User, video?: Video, video_chat_ended?: VideoChatEnded, video_chat_participants_invited?: VideoChatParticipantsInvited, video_chat_scheduled?: VideoChatScheduled, video_chat_started?: VideoChatStarted, video_note?: VideoNote, voice?: Voice, web_app_data?: WebAppData, write_access_allowed?: WriteAccessAllowed }
 export interface MessageAutoDeleteTimerChanged { message_auto_delete_time: number }
 export interface MessageEntity { custom_emoji_id?: string, date_time_format?: string, language?: string, length: number, offset: number, type: 'blockquote' | 'bold' | 'bot_command' | 'cashtag' | 'code' | 'custom_emoji' | 'date_time' | 'email' | 'expandable_blockquote' | 'hashtag' | 'italic' | 'mention' | 'phone_number' | 'pre' | 'spoiler' | 'strikethrough' | 'text_link' | 'text_mention' | 'underline' | 'url', unix_time?: number, url?: string, user?: User }
 export interface MessageId { message_id: number }
@@ -195,6 +204,7 @@ export interface OwnedGiftRegular { can_be_upgraded?: true, convert_star_count?:
 export interface OwnedGifts { gifts: OwnedGift[], next_offset?: string, total_count: number }
 export interface OwnedGiftUnique { can_be_transferred?: true, gift: UniqueGift, is_saved?: true, next_transfer_date?: number, owned_gift_id?: string, send_date: number, sender_user?: User, transfer_star_count?: number, type: 'unique' }
 export interface PaidMediaInfo { star_count: number, paid_media: PaidMedia[] }
+export interface PaidMediaLivePhoto { live_photo: LivePhoto, type: 'live_photo' }
 export interface PaidMediaPhoto { photo: PhotoSize[], type: 'photo' }
 export interface PaidMediaPreview { duration?: number, height?: number, type: 'preview', width?: number }
 export interface PaidMediaPurchased { from: User, paid_media_payload: string }
@@ -212,9 +222,10 @@ export interface PassportElementErrorTranslationFiles { file_hashes: string[], m
 export interface PassportElementErrorUnspecified { element_hash: string, message: string, source: 'unspecified', type: string }
 export interface PassportFile { file_date: number, file_id: string, file_size: number, file_unique_id: string }
 export interface PhotoSize { file_id: string, file_size?: number, file_unique_id: string, height: number, width: number }
-export interface Poll { allows_multiple_answers: boolean, allows_revoting: boolean, close_date?: number, correct_option_ids?: number[], description?: string, description_entities?: MessageEntity[], explanation?: string, explanation_entities?: MessageEntity[], id: string, is_anonymous: boolean, is_closed: boolean, open_period?: number, options: PollOption[], question: string, question_entities?: MessageEntity[], total_voter_count: number, type: 'quiz' | 'regular' }
+export interface Poll { allows_multiple_answers: boolean, allows_revoting: boolean, close_date?: number, correct_option_ids?: number[], country_codes?: string[], description?: string, description_entities?: MessageEntity[], explanation?: string, explanation_entities?: MessageEntity[], explanation_media?: PollMedia, id: string, is_anonymous: boolean, is_closed: boolean, media?: PollMedia, members_only: boolean, open_period?: number, options: PollOption[], question: string, question_entities?: MessageEntity[], total_voter_count: number, type: 'quiz' | 'regular' }
 export interface PollAnswer { option_ids: number[], option_persistent_ids: string[], poll_id: string, user?: User, voter_chat?: Chat }
-export interface PollOption { added_by_chat?: Chat, added_by_user?: User, addition_date?: number, persistent_id: string, text: string, text_entities?: MessageEntity[], voter_count: number }
+export interface PollMedia { animation?: Animation, audio?: Audio, document?: Document, live_photo?: LivePhoto, location?: Location, photo?: PhotoSize[], sticker?: Sticker, venue?: Venue, video?: Video }
+export interface PollOption { added_by_chat?: Chat, added_by_user?: User, addition_date?: number, media?: PollMedia, persistent_id: string, text: string, text_entities?: MessageEntity[], voter_count: number }
 export interface PollOptionAdded { option_persistent_id: string, option_text: string, option_text_entities?: MessageEntity[], poll_message?: MaybeInaccessibleMessage }
 export interface PollOptionDeleted { option_persistent_id: string, option_text: string, option_text_entities?: MessageEntity[], poll_message?: MaybeInaccessibleMessage }
 export interface PreCheckoutQuery { currency: Currency | 'XTR', from: User, id: string, invoice_payload: string, order_info?: OrderInfo, shipping_option_id?: string, total_amount: number }
@@ -233,6 +244,7 @@ export interface ResponseParameters { migrate_to_chat_id?: number, retry_after?:
 export interface RevenueWithdrawalStateFailed { type: 'failed' }
 export interface RevenueWithdrawalStatePending { type: 'pending' }
 export interface RevenueWithdrawalStateSucceeded { date: number, type: 'succeeded', url: string }
+export interface SentGuestMessage { inline_message_id: string }
 export interface SentWebAppMessage { inline_message_id?: string }
 export interface SharedUser { first_name?: string, last_name?: string, photo?: PhotoSize[], user_id: number, username?: string }
 export interface ShippingAddress { city: string, country_code: string, post_code: string, state: string, street_line1: string, street_line2: string }
@@ -276,8 +288,8 @@ export interface UniqueGiftColors { dark_theme_main_color: number, dark_theme_ot
 export interface UniqueGiftInfo { gift: UniqueGift, last_resale_amount?: number, last_resale_currency?: 'TON' | 'XTR', next_transfer_date?: number, origin: 'gifted_upgrade' | 'offer' | 'resale' | 'transfer' | 'upgrade', owned_gift_id?: string, transfer_star_count?: number }
 export interface UniqueGiftModel { name: string, rarity?: 'epic' | 'legendary' | 'rare' | 'uncommon', rarity_per_mille: number, sticker: Sticker }
 export interface UniqueGiftSymbol { name: string, rarity_per_mille: number, sticker: Sticker }
-export interface Update { business_connection?: BusinessConnection, business_message?: Message, callback_query?: CallbackQuery, channel_post?: Message, chat_boost?: ChatBoostUpdated, chat_join_request?: ChatJoinRequest, chat_member?: ChatMemberUpdated, chosen_inline_result?: ChosenInlineResult, deleted_business_messages?: BusinessMessagesDeleted, edited_business_message?: Message, edited_channel_post?: Message, edited_message?: Message, inline_query?: InlineQuery, managed_bot?: ManagedBotUpdated, message?: Message, message_reaction?: MessageReactionUpdated, message_reaction_count?: MessageReactionCountUpdated, my_chat_member?: ChatMemberUpdated, poll?: Poll, poll_answer?: PollAnswer, pre_checkout_query?: PreCheckoutQuery, purchased_paid_media?: PaidMediaPurchased, removed_chat_boost?: ChatBoostRemoved, shipping_query?: ShippingQuery, update_id: number }
-export interface User { added_to_attachment_menu?: true, allows_users_to_create_topics?: boolean, can_connect_to_business?: boolean, can_join_groups?: boolean, can_manage_bots?: boolean, can_read_all_group_messages?: boolean, first_name: string, has_main_web_app?: boolean, has_topics_enabled?: boolean, id: number, is_bot: boolean, is_premium?: true, language_code?: string, last_name?: string, supports_inline_queries?: boolean, username?: string }
+export interface Update { business_connection?: BusinessConnection, business_message?: Message, callback_query?: CallbackQuery, channel_post?: Message, chat_boost?: ChatBoostUpdated, chat_join_request?: ChatJoinRequest, chat_member?: ChatMemberUpdated, chosen_inline_result?: ChosenInlineResult, deleted_business_messages?: BusinessMessagesDeleted, edited_business_message?: Message, edited_channel_post?: Message, edited_message?: Message, guest_message?: Message, inline_query?: InlineQuery, managed_bot?: ManagedBotUpdated, message?: Message, message_reaction?: MessageReactionUpdated, message_reaction_count?: MessageReactionCountUpdated, my_chat_member?: ChatMemberUpdated, poll?: Poll, poll_answer?: PollAnswer, pre_checkout_query?: PreCheckoutQuery, purchased_paid_media?: PaidMediaPurchased, removed_chat_boost?: ChatBoostRemoved, shipping_query?: ShippingQuery, update_id: number }
+export interface User { added_to_attachment_menu?: true, allows_users_to_create_topics?: boolean, can_connect_to_business?: boolean, can_join_groups?: boolean, can_manage_bots?: boolean, can_read_all_group_messages?: boolean, first_name: string, has_main_web_app?: boolean, has_topics_enabled?: boolean, id: number, is_bot: boolean, is_premium?: true, language_code?: string, last_name?: string, supports_guest_queries?: boolean, supports_inline_queries?: boolean, username?: string }
 export interface UserChatBoosts { boosts: ChatBoost[] }
 export interface UserProfileAudios { audios: Audio[], total_count: number }
 export interface UserProfilePhotos { photos: PhotoSize[][], total_count: number }
@@ -299,6 +311,7 @@ export interface WriteAccessAllowed { from_attachment_menu?: boolean, from_reque
 
 export interface AddStickerToSetParams { name: string, sticker: InputSticker, user_id: number }
 export interface AnswerCallbackQueryParams { cache_time?: number, callback_query_id: string, show_alert?: boolean, text?: string, url?: string }
+export interface AnswerGuestQueryParams { guest_query_id: string, result: InlineQueryResult }
 export interface AnswerInlineQueryParams { button?: InlineQueryResultsButton, cache_time?: number, inline_query_id: string, is_personal?: boolean, next_offset?: string, results: InlineQueryResult[] }
 export interface AnswerPreCheckoutQueryParams { error_message?: string, ok: boolean, pre_checkout_query_id: string }
 export interface AnswerShippingQueryParams { error_message?: string, ok: boolean, shipping_options?: ShippingOption[], shipping_query_id: string }
@@ -319,11 +332,13 @@ export interface CreateInvoiceLinkParams { business_connection_id?: string, curr
 export interface CreateNewStickerSetParams { name: string, needs_repainting?: boolean, sticker_type?: 'custom_emoji' | 'mask' | 'regular', stickers: InputSticker[], title: string, user_id: number }
 export interface DeclineChatJoinRequestParams { chat_id: number | string, user_id: number }
 export interface DeclineSuggestedPostParams { chat_id: number, message_id: number, comment?: string }
+export interface DeleteAllMessageReactionsParams { actor_chat_id?: number, chat_id: number | string, user_id?: number }
 export interface DeleteBusinessMessagesParams { business_connection_id: string, message_ids: number[] }
 export interface DeleteChatPhotoParams { chat_id: number | string }
 export interface DeleteChatStickerSetParams { chat_id: number | string }
 export interface DeleteForumTopicParams { chat_id: number | string, message_thread_id: number }
 export interface DeleteMessageParams { chat_id: number | string, message_id: number }
+export interface DeleteMessageReactionParams { actor_chat_id?: number, chat_id: number | string, message_id: number, user_id?: number }
 export interface DeleteMessagesParams { chat_id: number | string, message_ids: number[] }
 export interface DeleteMyCommandsParams { language_code?: string, scope?: BotCommandScope }
 export interface DeleteStickerFromSetParams { sticker: string }
@@ -348,7 +363,7 @@ export interface ForwardMessagesParams { chat_id: number | string, direct_messag
 export interface GetBusinessAccountGiftsParams { business_connection_id: string, exclude_from_blockchain?: boolean, exclude_limited_non_upgradable?: boolean, exclude_limited_upgradable?: boolean, exclude_saved?: boolean, exclude_unique?: boolean, exclude_unlimited?: boolean, exclude_unsaved?: boolean, limit?: number, offset?: string, sort_by_price?: boolean }
 export interface GetBusinessAccountStarBalanceParams { business_connection_id: string }
 export interface GetBusinessConnectionParams { business_connection_id: string }
-export interface GetChatAdministratorsParams { chat_id: number | string }
+export interface GetChatAdministratorsParams { chat_id: number | string, return_bots?: boolean }
 export interface GetChatGiftsParams { chat_id: number | string, exclude_from_blockchain?: boolean, exclude_limited_non_upgradable?: boolean, exclude_limited_upgradable?: boolean, exclude_saved?: boolean, exclude_unique?: boolean, exclude_unlimited?: boolean, exclude_unsaved?: boolean, limit?: number, offset?: string, sort_by_price?: boolean }
 export interface GetChatMemberCountParams { chat_id: number | string }
 export interface GetChatMemberParams { chat_id: number | string, user_id: number }
@@ -357,6 +372,7 @@ export interface GetChatParams { chat_id: number | string }
 export interface GetCustomEmojiStickersParams { custom_emoji_ids: string[] }
 export interface GetFileParams { file_id: string }
 export interface GetGameHighScoresParams { chat_id?: number, inline_message_id?: string, message_id?: number, user_id: number }
+export interface GetManagedBotAccessSettingsParams { user_id: number }
 export interface GetManagedBotTokenParams { user_id: number }
 export interface GetMyCommandsParams { language_code?: string, scope?: BotCommandScope }
 export interface GetMyDefaultAdministratorRightsParams { for_channels?: boolean }
@@ -368,6 +384,7 @@ export interface GetStickerSetParams { name: string }
 export interface GetUpdatesParams { allowed_updates?: string[], limit?: number, offset?: number, timeout?: number }
 export interface GetUserChatBoostsParams { chat_id: number | string, user_id: number }
 export interface GetUserGiftsParams { exclude_from_blockchain?: boolean, exclude_limited_non_upgradable?: boolean, exclude_limited_upgradable?: boolean, exclude_unique?: boolean, exclude_unlimited?: boolean, limit?: number, offset?: string, sort_by_price?: boolean, user_id: number }
+export interface GetUserPersonalChatMessagesParams { limit: number, user_id: number }
 export interface GetUserProfileAudiosParams { limit?: number, offset?: number, user_id: number }
 export interface GetUserProfilePhotosParams { limit?: number, offset?: number, user_id: number }
 export interface GiftPremiumSubscriptionParams { month_count: 3 | 6 | 12, star_count: 1000 | 1500 | 2500, text?: string, text_entities?: MessageEntity[], text_parse_mode?: ParseMode, user_id: number }
@@ -400,13 +417,14 @@ export interface SendDocumentParams { allow_paid_broadcast?: boolean, business_c
 export interface SendGameParams { allow_paid_broadcast?: boolean, business_connection_id?: string, chat_id: number, disable_notification?: boolean, game_short_name: string, message_effect_id?: string, message_thread_id?: number, protect_content?: boolean, reply_markup?: InlineKeyboardMarkup, reply_parameters?: ReplyParameters }
 export interface SendGiftParams { chat_id?: number | string, gift_id: string, pay_for_upgrade?: boolean, text?: string, text_entities?: MessageEntity[], text_parse_mode?: ParseMode, user_id?: number }
 export interface SendInvoiceParams { allow_paid_broadcast?: boolean, chat_id: number | string, currency: Currency | 'XTR', description: string, direct_messages_topic_id?: number, disable_notification?: boolean, is_flexible?: boolean, max_tip_amount?: number, message_effect_id?: string, message_thread_id?: number, need_email?: boolean, need_name?: boolean, need_phone_number?: boolean, need_shipping_address?: boolean, payload: string, photo_height?: number, photo_size?: number, photo_url?: string, photo_width?: number, prices: LabeledPrice[], protect_content?: boolean, provider_data?: string, provider_token?: string, reply_markup?: InlineKeyboardMarkup, reply_parameters?: ReplyParameters, send_email_to_provider?: boolean, send_phone_number_to_provider?: boolean, start_parameter?: string, suggested_post_parameters?: SuggestedPostParameters, suggested_tip_amounts?: number[], title: string }
+export interface SendLivePhotoParams { allow_paid_broadcast?: boolean, business_connection_id?: string, caption?: string, caption_entities?: MessageEntity[], chat_id: number | string, direct_messages_topic_id?: number, disable_notification?: boolean, has_spoiler?: boolean, live_photo: InputFile | string, message_effect_id?: string, message_thread_id?: number, parse_mode?: ParseMode, photo: InputFile | string, protect_content?: boolean, reply_markup?: ReplyMarkup, reply_parameters?: ReplyParameters, show_caption_above_media?: boolean, suggested_post_parameters?: SuggestedPostParameters }
 export interface SendLocationParams { allow_paid_broadcast?: boolean, business_connection_id?: string, chat_id: number | string, direct_messages_topic_id?: number, disable_notification?: boolean, heading?: number, horizontal_accuracy?: number, latitude: number, live_period?: number, longitude: number, message_effect_id?: string, message_thread_id?: number, protect_content?: boolean, proximity_alert_radius?: number, reply_markup?: ReplyMarkup, reply_parameters?: ReplyParameters, suggested_post_parameters?: SuggestedPostParameters }
-export interface SendMediaGroupParams { allow_paid_broadcast?: boolean, business_connection_id?: string, chat_id: number | string, direct_messages_topic_id?: number, disable_notification?: boolean, media: (InputMediaAudio | InputMediaDocument | InputMediaPhoto | InputMediaVideo)[], message_effect_id?: string, message_thread_id?: number, protect_content?: boolean, reply_parameters?: ReplyParameters }
+export interface SendMediaGroupParams { allow_paid_broadcast?: boolean, business_connection_id?: string, chat_id: number | string, direct_messages_topic_id?: number, disable_notification?: boolean, media: (InputMediaAudio | InputMediaDocument | InputMediaLivePhoto | InputMediaPhoto | InputMediaVideo)[], message_effect_id?: string, message_thread_id?: number, protect_content?: boolean, reply_parameters?: ReplyParameters }
 export interface SendMessageDraftParams { chat_id: number, draft_id: number, entities?: MessageEntity[], message_thread_id?: number, parse_mode?: ParseMode, text: string }
 export interface SendMessageParams { allow_paid_broadcast?: boolean, business_connection_id?: string, chat_id: number | string, direct_messages_topic_id?: number, disable_notification?: boolean, entities?: MessageEntity[], link_preview_options?: LinkPreviewOptions, message_effect_id?: string, message_thread_id?: number, parse_mode?: ParseMode, protect_content?: boolean, reply_markup?: ReplyMarkup, reply_parameters?: ReplyParameters, suggested_post_parameters?: SuggestedPostParameters, text: string }
 export interface SendPaidMediaParams { allow_paid_broadcast?: boolean, business_connection_id?: string, caption?: string, caption_entities?: MessageEntity[], chat_id: number | string, direct_messages_topic_id?: number, disable_notification?: boolean, media: InputPaidMedia[], message_thread_id?: number, parse_mode?: ParseMode, payload?: string, protect_content?: boolean, reply_markup?: ReplyMarkup, reply_parameters?: ReplyParameters, show_caption_above_media?: boolean, star_count: number, suggested_post_parameters?: SuggestedPostParameters }
 export interface SendPhotoParams { allow_paid_broadcast?: boolean, business_connection_id?: string, caption?: string, caption_entities?: MessageEntity[], chat_id: number | string, direct_messages_topic_id?: number, disable_notification?: boolean, has_spoiler?: boolean, message_effect_id?: string, message_thread_id?: number, parse_mode?: ParseMode, photo: InputFile | string, protect_content?: boolean, reply_markup?: ReplyMarkup, reply_parameters?: ReplyParameters, show_caption_above_media?: boolean, suggested_post_parameters?: SuggestedPostParameters }
-export interface SendPollParams { allow_adding_options?: boolean, allow_paid_broadcast?: boolean, allows_multiple_answers?: boolean, allows_revoting?: boolean, business_connection_id?: string, chat_id: number | string, close_date?: number, correct_option_ids?: number[], description?: string, description_parse_mode?: ParseMode, description_entities?: MessageEntity[], disable_notification?: boolean, explanation?: string, explanation_entities?: MessageEntity[], explanation_parse_mode?: ParseMode, hide_results_until_closes?: boolean, is_anonymous?: boolean, is_closed?: boolean, message_effect_id?: string, message_thread_id?: number, open_period?: number, options: InputPollOption[], protect_content?: boolean, question: string, question_entities?: MessageEntity[], question_parse_mode?: string, reply_markup?: ReplyMarkup, reply_parameters?: ReplyParameters, shuffle_options?: boolean, type?: 'regular' | 'quiz' }
+export interface SendPollParams { allow_adding_options?: boolean, allow_paid_broadcast?: boolean, allows_multiple_answers?: boolean, allows_revoting?: boolean, business_connection_id?: string, chat_id: number | string, close_date?: number, correct_option_ids?: number[], country_codes?: string[], description?: string, description_parse_mode?: ParseMode, description_entities?: MessageEntity[], disable_notification?: boolean, explanation?: string, explanation_entities?: MessageEntity[], explanation_media?: InputPollMedia, explanation_parse_mode?: ParseMode, hide_results_until_closes?: boolean, is_anonymous?: boolean, is_closed?: boolean, media?: InputPollMedia, members_only?: boolean, message_effect_id?: string, message_thread_id?: number, open_period?: number, options: InputPollOption[], protect_content?: boolean, question: string, question_entities?: MessageEntity[], question_parse_mode?: string, reply_markup?: ReplyMarkup, reply_parameters?: ReplyParameters, shuffle_options?: boolean, type?: 'regular' | 'quiz' }
 export interface SendStickerParams { allow_paid_broadcast?: boolean, business_connection_id?: string, chat_id: number | string, direct_messages_topic_id?: number, disable_notification?: boolean, emoji?: string, message_effect_id?: string, message_thread_id?: number, protect_content?: boolean, reply_markup?: ReplyMarkup, reply_parameters?: ReplyParameters, sticker: InputFile | string, suggested_post_parameters?: SuggestedPostParameters }
 export interface SendVenueParams { address: string, allow_paid_broadcast?: boolean, business_connection_id?: string, chat_id: number | string, direct_messages_topic_id?: number, disable_notification?: boolean, foursquare_id?: string, foursquare_type?: string, google_place_id?: string, google_place_type?: string, latitude: number, longitude: number, message_effect_id?: string, message_thread_id?: number, protect_content?: boolean, reply_markup?: ReplyMarkup, reply_parameters?: ReplyParameters, suggested_post_parameters?: SuggestedPostParameters, title: string }
 export interface SendVideoNoteParams { allow_paid_broadcast?: boolean, business_connection_id?: string, chat_id: number | string, direct_messages_topic_id?: number, disable_notification?: boolean, duration?: number, length?: number, message_effect_id?: string, message_thread_id?: number, protect_content?: boolean, reply_markup?: ReplyMarkup, reply_parameters?: ReplyParameters, suggested_post_parameters?: SuggestedPostParameters, thumbnail?: InputFile | string, video_note: InputFile | string }
@@ -427,6 +445,7 @@ export interface SetChatStickerSetParams { chat_id: number | string, sticker_set
 export interface SetChatTitleParams { chat_id: number | string, title: string }
 export interface SetCustomEmojiStickerSetThumbnailParams { custom_emoji_id?: string, name: string }
 export interface SetGameScoreParams { chat_id?: number, disable_edit_message?: boolean, force?: boolean, inline_message_id?: string, message_id?: number, score: number, user_id: number }
+export interface SetManagedBotAccessSettingsParams { added_user_ids?: number[], is_access_restricted: boolean, user_id: number }
 export interface SetMessageReactionParams { chat_id: number | string, is_big?: boolean, message_id: number, reaction?: ReactionType[] }
 export interface SetMyCommandsParams { commands: BotCommand[], language_code?: string, scope?: BotCommandScope }
 export interface SetMyDefaultAdministratorRightsParams { for_channels?: boolean, rights?: ChatAdministratorRights }
@@ -482,6 +501,7 @@ export class Api {
   constructor(botToken: string);
   addStickerToSet(params: AddStickerToSetParams): Promise<true>;
   answerCallbackQuery(params: AnswerCallbackQueryParams): Promise<true>;
+  answerGuestQuery(params: AnswerGuestQueryParams): Promise<SentGuestMessage>;
   answerInlineQuery(params: AnswerInlineQueryParams): Promise<true>;
   answerPreCheckoutQuery(params: AnswerPreCheckoutQueryParams): Promise<true>;
   answerShippingQuery(params: AnswerShippingQueryParams): Promise<true>;
@@ -503,11 +523,13 @@ export class Api {
   createNewStickerSet(params: CreateNewStickerSetParams): Promise<true>;
   declineChatJoinRequest(params: DeclineChatJoinRequestParams): Promise<true>;
   declineSuggestedPost(params: DeclineSuggestedPostParams): Promise<true>;
+  deleteAllMessageReactions(params: DeleteAllMessageReactionsParams): Promise<true>;
   deleteBusinessMessages(params: DeleteBusinessMessagesParams): Promise<true>;
   deleteChatPhoto(params: DeleteChatPhotoParams): Promise<true>;
   deleteChatStickerSet(params: DeleteChatStickerSetParams): Promise<true>;
   deleteForumTopic(params: DeleteForumTopicParams): Promise<true>;
   deleteMessage(params: DeleteMessageParams): Promise<true>;
+  deleteMessageReaction(params: DeleteMessageReactionParams): Promise<true>;
   deleteMessages(params: DeleteMessagesParams): Promise<true>;
   deleteMyCommands(params?: DeleteMyCommandsParams): Promise<true>;
   deleteStickerFromSet(params: DeleteStickerFromSetParams): Promise<true>;
@@ -543,6 +565,7 @@ export class Api {
   getFile(params: GetFileParams): Promise<File>;
   getForumTopicIconStickers(): Promise<Sticker[]>;
   getGameHighScores(params: GetGameHighScoresParams): Promise<GameHighScore>;
+  getManagedBotAccessSettings(params: GetManagedBotAccessSettingsParams): Promise<BotAccessSettings>;
   getManagedBotToken(params: GetManagedBotTokenParams): Promise<string>;
   getMe(): Promise<User>;
   getMyCommands(params?: GetMyCommandsParams): Promise<BotCommand>;
@@ -556,6 +579,7 @@ export class Api {
   getUpdates(params?: GetUpdatesParams): Promise<Update[]>;
   getUserChatBoosts(params: GetUserChatBoostsParams): Promise<UserChatBoosts>;
   getUserGifts(params: GetUserGiftsParams): Promise<OwnedGifts>;
+  getUserPersonalChatMessages(params: GetUserPersonalChatMessagesParams): Promise<Message[]>;
   getUserProfileAudios(params: GetUserProfileAudiosParams): Promise<UserProfileAudios>;
   getUserProfilePhotos(params: GetUserProfilePhotosParams): Promise<UserProfilePhotos>;
   getWebhookInfo(): Promise<WebhookInfo>;
@@ -591,6 +615,7 @@ export class Api {
   sendGame(params: SendGameParams): Promise<Message>;
   sendGift(params: SendGiftParams): Promise<true>;
   sendInvoice(params: SendInvoiceParams): Promise<Message>;
+  sendLivePhoto(params: SendLivePhotoParams): Promise<Message>;
   sendLocation(params: SendLocationParams): Promise<Message>;
   sendMediaGroup(params: SendMediaGroupParams): Promise<Message>;
   sendMessage(params: SendMessageParams): Promise<Message>;
@@ -618,6 +643,7 @@ export class Api {
   setChatTitle(params: SetChatTitleParams): Promise<true>;
   setCustomEmojiStickerSetThumbnail(params: SetCustomEmojiStickerSetThumbnailParams): Promise<true>;
   setGameScore(params: SetGameScoreParams): Promise<Message | true>;
+  setManagedBotAccessSettings(params: SetManagedBotAccessSettingsParams): Promise<true>;
   setMessageReaction(params: SetMessageReactionParams): Promise<true>;
   setMyCommands(params: SetMyCommandsParams): Promise<true>;
   setMyDefaultAdministratorRights(params?: SetMyDefaultAdministratorRightsParams): Promise<true>;
