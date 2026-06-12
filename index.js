@@ -64,7 +64,7 @@ export class Api {
   }
 
   static get version() {
-    return '10.0';
+    return '10.1';
   }
 
   #keepAlive = false;
@@ -98,6 +98,7 @@ export class Api {
 
   addStickerToSet(params) { return this.#call('addStickerToSet', params); }
   answerCallbackQuery(params) { return this.#call('answerCallbackQuery', params); }
+  answerChatJoinRequestQuery(params) { return this.#call('answerChatJoinRequestQuery', params); }
   answerGuestQuery(params) { return this.#call('answerGuestQuery', params); }
   answerInlineQuery(params) { return this.#call('answerInlineQuery', params); }
   answerPreCheckoutQuery(params) { return this.#call('answerPreCheckoutQuery', params); }
@@ -205,6 +206,7 @@ export class Api {
   sendAnimation(params) { return this.#call('sendAnimation', params); }
   sendAudio(params) { return this.#call('sendAudio', params); }
   sendChatAction(params) { return this.#call('sendChatAction', params); }
+  sendChatJoinRequestWebApp(params) { return this.#call('sendChatJoinRequestWebApp', params); }
   sendChecklist(params) { return this.#call('sendChecklist', params); }
   sendContact(params) { return this.#call('sendContact', params); }
   sendDice(params) { return this.#call('sendDice', params); }
@@ -220,6 +222,8 @@ export class Api {
   sendPaidMedia(params) { return this.#call('sendPaidMedia', params); }
   sendPhoto(params) { return this.#call('sendPhoto', params); }
   sendPoll(params) { return this.#call('sendPoll', params); }
+  sendRichMessage(params) { return this.#call('sendRichMessage', params); }
+  sendRichMessageDraft(params) { return this.#call('sendRichMessageDraft', params); }
   sendSticker(params) { return this.#call('sendSticker', params); }
   sendVenue(params) { return this.#call('sendVenue', params); }
   sendVideo(params) { return this.#call('sendVideo', params); }
