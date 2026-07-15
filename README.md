@@ -44,8 +44,8 @@ behavior.
 
 ## Supported Bot API
 
-This package supports Telegram Bot API version 10.1  
-(released on June 11, 2026).
+This package supports Telegram Bot API version 10.2  
+(released on July 14, 2026).
 
 See the [Telegram Bot API documentation](https://core.telegram.org/bots/api).
 
@@ -297,7 +297,7 @@ version: string
 Returns the version of the Telegram Bot API supported by the library:
 
 ```js
-console.log(Api.version);  // '10.1'
+console.log(Api.version);  // '10.2'
 ```
 
 ### Static Methods
