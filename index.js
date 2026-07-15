@@ -64,7 +64,7 @@ export class Api {
   }
 
   static get version() {
-    return '10.1';
+    return '10.2';
   }
 
   #keepAlive = false;
@@ -125,6 +125,7 @@ export class Api {
   deleteBusinessMessages(params) { return this.#call('deleteBusinessMessages', params); }
   deleteChatPhoto(params) { return this.#call('deleteChatPhoto', params); }
   deleteChatStickerSet(params) { return this.#call('deleteChatStickerSet', params); }
+  deleteEphemeralMessage(params) { return this.#call('deleteEphemeralMessage', params); }
   deleteForumTopic(params) { return this.#call('deleteForumTopic', params); }
   deleteMessage(params) { return this.#call('deleteMessage', params); }
   deleteMessageReaction(params) { return this.#call('deleteMessageReaction', params); }
@@ -136,6 +137,10 @@ export class Api {
   deleteWebhook(params) { return this.#call('deleteWebhook', params); }
   editChatInviteLink(params) { return this.#call('editChatInviteLink', params); }
   editChatSubscriptionInviteLink(params) { return this.#call('editChatSubscriptionInviteLink', params); }
+  editEphemeralMessageCaption(params) { return this.#call('editEphemeralMessageCaption', params); }
+  editEphemeralMessageMedia(params) { return this.#call('editEphemeralMessageMedia', params); }
+  editEphemeralMessageReplyMarkup(params) { return this.#call('editEphemeralMessageReplyMarkup', params); }
+  editEphemeralMessageText(params) { return this.#call('editEphemeralMessageText', params); }
   editForumTopic(params) { return this.#call('editForumTopic', params); }
   editGeneralForumTopic(params) { return this.#call('editGeneralForumTopic', params); }
   editMessageCaption(params) { return this.#call('editMessageCaption', params); }
