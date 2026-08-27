@@ -64,7 +64,7 @@ export class Api {
   }
 
   static get version() {
-    return '10.2';
+    return '10.3';
   }
 
   #keepAlive = false;
